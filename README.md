@@ -14,6 +14,8 @@ a Linux VM without public IP, and Azure Bastion for secure access.
 - **Linux VM** → deployed without public IP, not exposed to the internet
 - **Azure Bastion** → provides secure SSH access without exposing port 22 to the internet
 
+![Architecture](diagrams/architecture.png)
+
 ## Prerequisites
 - Azure CLI
 - Terraform v1.14+
