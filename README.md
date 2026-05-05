@@ -13,6 +13,7 @@ a Linux VM without public IP, and Azure Bastion for secure access.
 - **NSG** → restricts SSH access to Bastion subnet only (principle of least privilege)
 - **Linux VM** → deployed without public IP, not exposed to the internet
 - **Azure Bastion** → provides secure SSH access without exposing port 22 to the internet
+- **Remote Backend** `rg-tfstate` → Terraform state stored in Azure Blob Storage, automatic locking via Blob leases
 
 ![Architecture](diagrams/architecture.png)
 
@@ -20,10 +21,11 @@ a Linux VM without public IP, and Azure Bastion for secure access.
 - Azure CLI
 - Terraform v1.14+
 - An Azure subscription
+- Azure Storage Account configured for remote backend (see `backend.conf`)
 
 ## Usage
 ```bash
-terraform init
+terraform init -backend-config=backend.conf
 terraform plan
 terraform apply
 ```
