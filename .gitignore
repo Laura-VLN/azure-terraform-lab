@@ -6,3 +6,5 @@ terraform.tfstate.backup
 
 # Credentials
 *.tfvars
+
+backend.conf
